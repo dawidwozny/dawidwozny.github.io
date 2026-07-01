@@ -1,0 +1,19 @@
+# Prepares the Copilot coding agent's ephemeral environment.
+# GitHub runs the job named exactly `copilot-setup-steps` before the agent
+# starts, so any tools installed here are available to the MCP servers the
+# agent launches. We install `uv`/`uvx` so the Unsplash MCP server (a Python
+# fastmcp app) can be run straight from git without vendoring it.
+name: Copilot setup steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "unsplash": {
+      "type": "local",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/hellokaton/unsplash-mcp-server",
+        "unsplash-mcp-server"
+      ],
+      "tools": ["search_photos"],
+      "env": {
+        "UNSPLASH_ACCESS_KEY": "$COPILOT_MCP_UNSPLASH_ACCESS_KEY"
+      }
+    }
+  }
+}
