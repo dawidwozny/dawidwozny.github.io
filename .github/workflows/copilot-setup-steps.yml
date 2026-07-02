@@ -21,14 +21,5 @@ jobs:
       - images.unsplash.com
       - unsplash.com
     steps:
-      - name: Test connectivity to api.unsplash.com
-        run: curl --silent --fail --max-time 10 https://api.unsplash.com/ -o /dev/null && echo "api.unsplash.com:443 reachable" || echo "api.unsplash.com:443 unreachable"
-
-      - name: Test connectivity to images.unsplash.com
-        run: curl --silent --fail --max-time 10 https://images.unsplash.com/ -o /dev/null && echo "images.unsplash.com:443 reachable" || echo "images.unsplash.com:443 unreachable"
-
-      - name: Test connectivity to unsplash.com
-        run: curl --silent --fail --max-time 10 https://unsplash.com/ -o /dev/null && echo "unsplash.com:443 reachable" || echo "unsplash.com:443 unreachable"
-
       - name: Install uv
         uses: astral-sh/setup-uv@v6
