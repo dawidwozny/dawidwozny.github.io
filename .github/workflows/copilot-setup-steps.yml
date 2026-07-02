@@ -16,10 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    allowed-domains:
-      - api.unsplash.com
-      - images.unsplash.com
-      - unsplash.com
     steps:
       - name: Install uv
         uses: astral-sh/setup-uv@v6
